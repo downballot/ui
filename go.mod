@@ -3,7 +3,7 @@ module github.com/downballot/ui
 go 1.26.2
 
 require (
-	github.com/downballot/downballot v0.1.9
+	github.com/downballot/downballot v0.1.10
 	github.com/go-app-blazar/blazar v0.4.0
 	github.com/go-app-blazar/router v0.1.2
 	github.com/go-app-blazar/tabler-font v0.1.2
@@ -14,10 +14,11 @@ require (
 	github.com/maxence-charriere/go-app/v11 v11.0.4
 	github.com/stretchr/testify v1.12.1
 	github.com/tekkamanendless/httperror v1.0.1
-	github.com/tekkamanendless/restapiclient v0.1.1
+	github.com/tekkamanendless/restapiclient v0.2.7
 )
 
 require (
+	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect

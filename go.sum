@@ -1,5 +1,7 @@
-github.com/downballot/downballot v0.1.9 h1:gtE2ysqVT2vlhlazKOvWRhYjqT5mBp1H0bCjJWKzfyo=
-github.com/downballot/downballot v0.1.9/go.mod h1:6B6dhk1e37kVQ759LV7b9IYOQBnfv4qcWGGtp0ZHNFI=
+github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
+github.com/cenkalti/backoff/v5 v5.0.3/go.mod h1:rkhZdG3JZukswDf7f0cwqPNk4K0sa+F97BxZthm/crw=
+github.com/downballot/downballot v0.1.10 h1:0LSN7TotH4YyxvTxyFh0iyPX79/PI1CF51FsW3kX54Q=
+github.com/downballot/downballot v0.1.10/go.mod h1:B1Z3nP2aRiFJvXPLDdqbKhJvTGLloBR5FLIE2C+9pBg=
 github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
 github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
 github.com/go-app-blazar/blazar v0.4.0 h1:8q5f186H9dKtHzvWEjaBCjyJ38XoaCCz1c+vkg78bH0=
@@ -28,8 +30,8 @@ github.com/tekkamanendless/httperror v1.0.1 h1:lKf7qlWcb6Khdxj8ZY3H2GdBX30+J1ACM
 github.com/tekkamanendless/httperror v1.0.1/go.mod h1:tYTDnOTP2Av5x3e2CUf9t671QPMIJvgS/8ErXGQ4pK0=
 github.com/tekkamanendless/httprequest v0.1.1 h1:oYgt5Xd96MznUuWxICj10+ROx3z+OJTigb4XFputrmU=
 github.com/tekkamanendless/httprequest v0.1.1/go.mod h1:e2bLq0td5G+oZPSW55rtY9pNPT85j+Fw4tFCbQBaZvc=
-github.com/tekkamanendless/restapiclient v0.1.1 h1:l9bHkjox3YY0bP7zChHxC1aPnF6TAi+sYwwndtQSBqo=
-github.com/tekkamanendless/restapiclient v0.1.1/go.mod h1:4Y2THYYgCo5KFhCgVqdyxUmQp9SutWuFdZ74Wabedho=
+github.com/tekkamanendless/restapiclient v0.2.7 h1:DGZQ+OyGlA0bdGRwtSI91GDrBUApDRAwrx+98TpVALY=
+github.com/tekkamanendless/restapiclient v0.2.7/go.mod h1:ldakE0kXFtOKtPxSrWV73o3a4n6wPfrh2cY5kqe8TSg=
 github.com/tekkamanendless/restfulwrapper v0.2.0 h1:jsO5UNfxHlyrz3nKDHZSx0x8wHoY53xG/VBw+FSOIF4=
 github.com/tekkamanendless/restfulwrapper v0.2.0/go.mod h1:HyEfpup75rxPzV/H6aWNyu5xmS+u55UqLRgkdjCyTxE=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
