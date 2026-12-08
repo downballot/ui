@@ -10,6 +10,7 @@ import (
 	"github.com/downballot/ui/api"
 	"github.com/downballot/ui/component"
 	"github.com/go-app-blazar/blazar/blazar"
+	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
@@ -67,7 +68,9 @@ func (c *OrganizationIDGroupNewPage) Render() app.UI {
 					Label("Name").
 					Type("text").
 					Value(c.Name).
-					On("change", c.ValueTo(&c.Name)),
+					OnChange(func(ctx app.Context, e htmlevent.Event) {
+						c.ValueTo(&c.Name)(ctx, e.Event())
+					}),
 				blazar.Select().
 					Label("Parent").
 					AllowedValue(func() []blazar.SelectOption {
@@ -82,7 +85,9 @@ func (c *OrganizationIDGroupNewPage) Render() app.UI {
 					Label("Filter").
 					Type("text").
 					Value(c.Filter).
-					On("change", c.ValueTo(&c.Filter)),
+					OnChange(func(ctx app.Context, e htmlevent.Event) {
+						c.ValueTo(&c.Filter)(ctx, e.Event())
+					}),
 			).
 			Action(
 				blazar.FormAction{

@@ -234,7 +234,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 						Label("Call").
 						Icon(component.IconPhone).
 						To("tel:+1"+strings.ReplaceAll(c.person.Fields["phone_number"], "-", "")).
-						On("click", func(ctx app.Context, e app.Event) {
+						OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
 							c.lastCalledVoterID = c.person.VoterID
 						}),
 					blazar.Copy().
@@ -243,7 +243,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 						Style("margin-bottom", "auto").
 						Text(c.person.Fields["phone_number"]).
 						Value(c.person.Fields["phone_number"]).
-						OnClick(func(ctx app.Context, e htmlevent.PointerEvent) {
+						OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
 							c.lastCalledVoterID = c.person.VoterID
 						}),
 				),
@@ -461,7 +461,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 								blazar.Button().
 									Label("Save Notes").
 									Icon(component.IconSave).
-									On("click", func(ctx app.Context, e app.Event) {
+									OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
 										c.updatePerson(ctx, "candidate.notes", &c.newNotes)
 									}),
 							),
@@ -534,8 +534,8 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 								return allowedValues
 							}()...).
 							Bind(&c.Filter).
-							On("change", func(ctx app.Context, e app.Event) {
-								c.ValueTo(&c.Filter)(ctx, e)
+							OnChange(func(ctx app.Context, e htmlevent.Event) {
+								c.ValueTo(&c.Filter)(ctx, e.Event())
 								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),
@@ -545,7 +545,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 							Placeholder("key = 'value' or ...").
 							Clearable(true).
 							Bind(&c.Filter).
-							On("change", func(ctx app.Context, e app.Event) {
+							OnChange(func(ctx app.Context, e htmlevent.Event) {
 								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),

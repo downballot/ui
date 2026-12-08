@@ -17,6 +17,7 @@ import (
 	"github.com/downballot/ui/street"
 	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/deref"
+	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
@@ -245,8 +246,8 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 													return allowedValues
 												}()...).
 												Bind(&c.Filter).
-												On("change", func(ctx app.Context, e app.Event) {
-													c.ValueTo(&c.Filter)(ctx, e)
+												OnChange(func(ctx app.Context, e htmlevent.Event) {
+													c.ValueTo(&c.Filter)(ctx, e.Event())
 													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
 													ctx.Update() // Update so that the other input can be updated.
 												}),
@@ -255,7 +256,7 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 												Type("text").
 												Placeholder("key = 'value' or ...").
 												Bind(&c.Filter).
-												On("change", func(ctx app.Context, e app.Event) {
+												OnChange(func(ctx app.Context, e htmlevent.Event) {
 													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
 													ctx.Update() // Update so that the other input can be updated.
 												}),
@@ -264,13 +265,13 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 												Type("number").
 												Placeholder("1000").
 												Bind(&c.Limit).
-												On("change", func(ctx app.Context, e app.Event) {
+												OnChange(func(ctx app.Context, e htmlevent.Event) {
 													ctx.SetState("persist-organization-id-group-id-person-page-limit", c.Limit).Persist()
 												}),
 											blazar.Input[bool]().
 												Label("Split Even and Odd addresses").
 												Bind(&c.splitEvenOdd).
-												On("change", func(ctx app.Context, e app.Event) {
+												OnChange(func(ctx app.Context, e htmlevent.Event) {
 													ctx.SetState("persist-organization-id-group-id-person-page-split-even-odd", c.splitEvenOdd).Persist()
 												}),
 										),

@@ -11,6 +11,7 @@ import (
 	"github.com/downballot/ui/api"
 	"github.com/downballot/ui/component"
 	"github.com/go-app-blazar/blazar/blazar"
+	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
@@ -78,9 +79,9 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 					Label("Allowed Values").
 					Type("text").
 					Value(strings.Join(c.AllowedValues, ",")).
-					On("change", func(ctx app.Context, e app.Event) {
+					OnChange(func(ctx app.Context, e htmlevent.Event) {
 						var stringValue string
-						c.ValueTo(&stringValue)(ctx, e)
+						c.ValueTo(&stringValue)(ctx, e.Event())
 						c.AllowedValues = strings.Split(stringValue, ",")
 						for i := range c.AllowedValues {
 							c.AllowedValues[i] = strings.TrimSpace(c.AllowedValues[i])
