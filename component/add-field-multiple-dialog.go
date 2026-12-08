@@ -89,14 +89,14 @@ func (c *htmlAddFieldMultipleDialog) Render() app.UI {
 				blazar.Button().
 					Flat(true).
 					Label("Yesterday").
-					On("click", func(ctx app.Context, e app.Event) {
+					OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
 						c.value = time.Now().AddDate(0, 0, -1).Format("2006-01-02")
 						ctx.Update()
 					}),
 				blazar.Button().
 					Flat(true).
 					Label("Today").
-					On("click", func(ctx app.Context, e app.Event) {
+					OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
 						c.value = time.Now().Format("2006-01-02")
 						ctx.Update()
 					}),
@@ -168,7 +168,7 @@ func (c *htmlAddFieldMultipleDialog) Render() app.UI {
 					return allowedValues
 				}()...).
 			Bind(&c.selectedFieldName).
-			On("change", func(ctx app.Context, e app.Event) {
+			OnChange(func(ctx app.Context, e htmlevent.Event) {
 				slog.InfoContext(ctx.Context, "htmlAddFieldMultipleDialog: OnChange", "selectedFieldName", c.selectedFieldName)
 
 				c.selectedPersonField = nil
@@ -245,8 +245,7 @@ func (c *htmlAddFieldMultipleDialog) Render() app.UI {
 			}),
 		).
 		On("toggle", func(ctx app.Context, e app.Event) {
-			var toggleEvent htmlevent.Toggle
-			htmlevent.MustParse(e, &toggleEvent)
+			toggleEvent := htmlevent.MustParseAs[htmlevent.Toggle](e)
 			slog.InfoContext(ctx.Context, "htmlAddFieldMultipleDialog: OnToggle", "toggleEvent", fmt.Sprintf("%+v", toggleEvent))
 
 			// Don't do anything if we're closing the dialog.

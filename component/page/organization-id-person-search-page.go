@@ -21,6 +21,7 @@ import (
 	"github.com/downballot/ui/street"
 	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/deref"
+	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 	"github.com/tekkamanendless/restapiclient"
@@ -428,7 +429,7 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 							Placeholder("name, phone number, address, etc.").
 							Clearable(true).
 							Bind(&c.Filter).
-							On("change", func(ctx app.Context, e app.Event) {
+							OnChange(func(ctx app.Context, e htmlevent.Event) {
 								ctx.SetState("persist-organization-id-person-search-page-filter", c.Filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),
@@ -437,7 +438,7 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 							Type("number").
 							Placeholder("1000").
 							Bind(&c.Limit).
-							On("change", func(ctx app.Context, e app.Event) {
+							OnChange(func(ctx app.Context, e htmlevent.Event) {
 								ctx.SetState("persist-organization-id-person-search-page-limit", c.Limit).Persist()
 							}),
 					),
