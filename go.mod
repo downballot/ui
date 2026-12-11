@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/downballot/downballot v0.1.10
-	github.com/go-app-blazar/blazar v0.5.9
+	github.com/go-app-blazar/blazar v0.5.10
 	github.com/go-app-blazar/router v0.1.2
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/google/uuid v1.6.0
