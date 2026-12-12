@@ -62,8 +62,8 @@ func (c *DownballotLayout) Render() app.UI {
 						Label("Profile").
 						To("/profile"),
 				),
-		)
-	mainLayout.SetRouterView(c.RouterView())
+		).
+		Body(c.RouterView())
 
 	slog.InfoContext(context.TODO(), "DownballotLayout: Render", "mainLayout", mainLayout)
 

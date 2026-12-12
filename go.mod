@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/downballot/downballot v0.1.10
-	github.com/go-app-blazar/blazar v0.5.10
+	github.com/go-app-blazar/blazar v0.5.11
 	github.com/go-app-blazar/router v0.1.2
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/google/uuid v1.6.0
@@ -20,7 +20,7 @@ require (
 require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
-	github.com/go-app-blazar/appvalue v0.1.1 // indirect
+	github.com/go-app-blazar/appvalue v0.1.4 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/tekkamanendless/httprequest v0.1.1 // indirect
