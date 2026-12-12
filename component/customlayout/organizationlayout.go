@@ -123,8 +123,8 @@ func (c *OrganizationLayout) Render() app.UI {
 			&OrganizationMenu{
 				OrganizationID: c.organizationID,
 			},
-		)
-	mainLayout.SetRouterView(c.RouterView())
+		).
+		Body(c.RouterView())
 
 	return mainLayout
 }
