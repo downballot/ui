@@ -13,7 +13,7 @@ import (
 
 type OrganizationLayout struct {
 	app.Compo
-	router.RouterViewComponent
+	router.LayoutComponent
 
 	organizationID   string
 	organizationName string
@@ -26,7 +26,7 @@ type Crumb struct {
 	To   string
 }
 
-var _ router.RouterViewInterface = (*OrganizationLayout)(nil)
+var _ router.Layout = (*OrganizationLayout)(nil)
 var _ app.Navigator = (*OrganizationLayout)(nil)
 var _ app.Mounter = (*OrganizationLayout)(nil)
 
@@ -124,7 +124,7 @@ func (c *OrganizationLayout) Render() app.UI {
 				OrganizationID: c.organizationID,
 			},
 		).
-		Body(c.RouterView())
+		Body(c.LayoutView())
 
 	return mainLayout
 }

@@ -24,7 +24,7 @@ const (
 var Routes = []router.Route{
 	{
 		Path: "/",
-		Component: func() app.Composer {
+		Layout: func() router.Layout {
 			return &layout.CenterLayout{}
 		},
 		Meta: map[string]string{
@@ -47,7 +47,7 @@ var Routes = []router.Route{
 	},
 	{
 		Path: "/",
-		Component: func() app.Composer {
+		Layout: func() router.Layout {
 			return &DownballotLayout{}
 		},
 		Meta: map[string]string{
@@ -109,7 +109,7 @@ var Routes = []router.Route{
 						Meta: map[string]string{
 							MetaAutocrumbs: "true",
 						},
-						Component: func() app.Composer {
+						Layout: func() router.Layout {
 							return &OrganizationLayout{}
 						},
 						Children: []router.Route{

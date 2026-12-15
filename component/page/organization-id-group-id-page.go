@@ -21,8 +21,6 @@ type OrganizationIDGroupIDPage struct {
 	app.Compo
 	component.EmbeddedPage
 
-	IChildrenVisibleColumns []string
-
 	organizationID string
 	groupID        string
 
@@ -159,7 +157,6 @@ func (c *OrganizationIDGroupIDPage) Render() app.UI {
 						},
 					},
 				}).
-				VisibleColumns(c.IChildrenVisibleColumns).
 				Action(blazar.TableAction{
 					Name:     "New group",
 					Icon:     component.IconAdd,

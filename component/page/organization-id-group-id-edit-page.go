@@ -26,9 +26,9 @@ type OrganizationIDGroupIDEditPage struct {
 
 	groups []*downballotapi.Group
 
-	ParentID string
-	Name     string
-	Filter   string
+	parentID string
+	name     string
+	filter   string
 }
 
 func (c *OrganizationIDGroupIDEditPage) OnNav(ctx app.Context) {
@@ -77,9 +77,9 @@ func (c *OrganizationIDGroupIDEditPage) Reload(ctx app.Context) {
 
 			c.group = output.Group
 
-			c.ParentID = output.Group.ParentID
-			c.Name = output.Group.Name
-			c.Filter = output.Group.Filter
+			c.parentID = output.Group.ParentID
+			c.name = output.Group.Name
+			c.filter = output.Group.Filter
 		})
 		wg.Wait()
 
@@ -110,15 +110,15 @@ func (c *OrganizationIDGroupIDEditPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Name").
 					Type("text").
-					Bind(&c.Name),
+					Bind(&c.name),
 				blazar.Input[string]().
 					Label("Parent").
 					Type("text").
-					Bind(&c.ParentID),
+					Bind(&c.parentID),
 				blazar.Input[string]().
 					Label("Filter").
 					Type("text").
-					Bind(&c.Filter),
+					Bind(&c.filter),
 			).
 			Action(
 				blazar.FormAction{
@@ -135,9 +135,9 @@ func (c *OrganizationIDGroupIDEditPage) Render() app.UI {
 
 						ctx.Async(func() {
 							input := downballotapi.PatchGroupRequest{
-								Name:     &c.Name,
-								ParentID: &c.ParentID,
-								Filter:   &c.Filter,
+								Name:     &c.name,
+								ParentID: &c.parentID,
+								Filter:   &c.filter,
 							}
 							var output downballotapi.PatchGroupResponse
 							err := api.Do(ctx, http.MethodPatch, "/api/v1/organization/"+c.organizationID+"/group/"+c.groupID, input, &output)

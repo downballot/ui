@@ -34,17 +34,16 @@ type OrganizationIDPersonSearchPage struct {
 	loaded bool
 
 	organizationID string
-	organization   *downballotapi.Organization
 	permissionSet  permissionset.PermissionSet
 
-	Filter         string
-	Limit          uint
+	filter         string
+	limit          uint
 	splitEvenOdd   bool
-	PossibleFields []string
-	Persons        []*downballotapi.Person
+	possibleFields []string
+	persons        []*downballotapi.Person
 
-	PersonsTableColumns        []blazar.TableColumn[*downballotapi.Person]
-	PersonsTableVisibleColumns []string
+	personsTableColumns        []blazar.TableColumn[*downballotapi.Person]
+	personsTableVisibleColumns []string
 
 	mapOpen     bool
 	resultsOpen bool
@@ -73,7 +72,7 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 
 	ctx.GetState("organization/"+c.organizationID+"/permission-set", &c.permissionSet)
 
-	c.Limit = 50
+	c.limit = 50
 	c.splitEvenOdd = true
 	c.mapOpen = false
 	c.resultsOpen = true
@@ -81,7 +80,7 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 	var persistLimit uint
 	ctx.GetState("persist-organization-id-person-search-page-limit", &persistLimit)
 	if persistLimit != 0 {
-		c.Limit = persistLimit
+		c.limit = persistLimit
 	}
 
 	var persistMapOpen *bool
@@ -111,14 +110,14 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 	}
 
 	if value := ctx.Page().URL().Query().Get("filter"); value != "" {
-		c.Filter = value
+		c.filter = value
 	}
 	if value := ctx.Page().URL().Query().Get("limit"); value != "" {
 		uintValue, err := strconv.ParseUint(value, 10, 64)
 		if err != nil {
 			slog.ErrorContext(ctx.Context, "Could not parse limit", "err", err)
 		} else {
-			c.Limit = uint(uintValue)
+			c.limit = uint(uintValue)
 		}
 	}
 
@@ -143,7 +142,7 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 				fieldNameMap[personField.Name] = true
 			}
 
-			c.PersonsTableColumns = []blazar.TableColumn[*downballotapi.Person]{
+			c.personsTableColumns = []blazar.TableColumn[*downballotapi.Person]{
 				{
 					Name: "Voter ID",
 					Value: func(row *downballotapi.Person) any {
@@ -165,7 +164,7 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 						break
 					}
 				}
-				c.PersonsTableColumns = append(c.PersonsTableColumns, blazar.TableColumn[*downballotapi.Person]{
+				c.personsTableColumns = append(c.personsTableColumns, blazar.TableColumn[*downballotapi.Person]{
 					Name:        name,
 					DisplayName: displayName,
 					Value: func(row *downballotapi.Person) any {
@@ -180,27 +179,27 @@ func (c *OrganizationIDPersonSearchPage) OnNav(ctx app.Context) {
 				})
 			}
 
-			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PersonsTableColumns)", len(c.PersonsTableColumns))
+			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PersonsTableColumns)", len(c.personsTableColumns))
 
-			c.PossibleFields = possibleFields
-			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PossibleFields)", len(c.PossibleFields))
+			c.possibleFields = possibleFields
+			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PossibleFields)", len(c.possibleFields))
 
-			c.PersonsTableVisibleColumns = []string{
+			c.personsTableVisibleColumns = []string{
 				"Voter ID",
 				"name",
 				"phone_number",
 				"residential_address",
 			}
 			if fieldNameMap["computed.age"] {
-				c.PersonsTableVisibleColumns = append(c.PersonsTableVisibleColumns, "computed.age")
+				c.personsTableVisibleColumns = append(c.personsTableVisibleColumns, "computed.age")
 			} else {
-				c.PersonsTableVisibleColumns = append(c.PersonsTableVisibleColumns, "birthday_year")
+				c.personsTableVisibleColumns = append(c.personsTableVisibleColumns, "birthday_year")
 			}
 			if fieldNameMap["computed.likely"] {
-				c.PersonsTableVisibleColumns = append(c.PersonsTableVisibleColumns, "computed.likely")
+				c.personsTableVisibleColumns = append(c.personsTableVisibleColumns, "computed.likely")
 			}
-			slices.Sort(c.PersonsTableVisibleColumns)
-			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PersonsTableVisibleColumns)", len(c.PersonsTableVisibleColumns))
+			slices.Sort(c.personsTableVisibleColumns)
+			slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: OnNav: Async", "len(PersonsTableVisibleColumns)", len(c.personsTableVisibleColumns))
 		})
 		wg.Wait()
 
@@ -224,7 +223,7 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 		coordinatesField := "coordinates" // TODO: Look this up instead.
 
 		personsByLocation := map[string][]*downballotapi.Person{}
-		for _, person := range c.Persons {
+		for _, person := range c.persons {
 			coordinates := person.Fields[coordinatesField]
 			if coordinates == "" {
 				continue
@@ -409,7 +408,7 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 		)
 	}
 
-	slog.InfoContext(context.TODO(), "OrganizationIDPersonSearchPage: Render", "PersonsTableVisibleColumns", c.PersonsTableVisibleColumns)
+	slog.InfoContext(context.TODO(), "OrganizationIDPersonSearchPage: Render", "PersonsTableVisibleColumns", c.personsTableVisibleColumns)
 
 	addFieldDialog := component.AddFieldMultipleDialog().
 		OrganizationID(c.organizationID)
@@ -428,18 +427,18 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 							Type("text").
 							Placeholder("name, phone number, address, etc.").
 							Clearable(true).
-							Bind(&c.Filter).
+							Bind(&c.filter).
 							OnChange(func(ctx app.Context, e htmlevent.Event) {
-								ctx.SetState("persist-organization-id-person-search-page-filter", c.Filter).Persist()
+								ctx.SetState("persist-organization-id-person-search-page-filter", c.filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),
 						blazar.Input[uint]().
 							Label("Limit").
 							Type("number").
 							Placeholder("1000").
-							Bind(&c.Limit).
+							Bind(&c.limit).
 							OnChange(func(ctx app.Context, e htmlevent.Event) {
-								ctx.SetState("persist-organization-id-person-search-page-limit", c.Limit).Persist()
+								ctx.SetState("persist-organization-id-person-search-page-limit", c.limit).Persist()
 							}),
 					),
 			).
@@ -480,16 +479,16 @@ func (c *OrganizationIDPersonSearchPage) Render() app.UI {
 			OnOpenChange(func(ctx app.Context, open bool) {
 				ctx.SetState("persist-organization-id-person-search-page-results-open", open).Persist()
 			}).
-			SummaryText("Results: "+fmt.Sprintf("%d", len(c.Persons))).
+			SummaryText("Results: "+fmt.Sprintf("%d", len(c.persons))).
 			Body(
 				blazar.Table[*downballotapi.Person]().
 					PageSize(c.pageSize).
-					Columns(c.PersonsTableColumns).
-					VisibleColumns(c.PersonsTableVisibleColumns).
+					Columns(c.personsTableColumns).
+					VisibleColumns(c.personsTableVisibleColumns).
 					RowIDFunction(func(row *downballotapi.Person) string {
 						return row.VoterID
 					}).
-					Rows(c.Persons).
+					Rows(c.persons).
 					MultiRowAction(
 						blazar.MultiRowAction[*downballotapi.Person]{
 							Name: "Edit",
@@ -532,7 +531,7 @@ func formatPhoneNumber(input string) string {
 }
 
 func (c *OrganizationIDPersonSearchPage) computeFilter() string {
-	filter := strings.TrimSpace(c.Filter)
+	filter := strings.TrimSpace(c.filter)
 	if filter == "" {
 		return ""
 	}
@@ -540,10 +539,10 @@ func (c *OrganizationIDPersonSearchPage) computeFilter() string {
 	var orParts []string
 	if allNumberRegex.MatchString(filter) {
 		slog.InfoContext(context.TODO(), "OrganizationIDPersonSearchPage: computeFilter: All number", "filter", filter)
-		if slices.Contains(c.PossibleFields, "voter_id") {
+		if slices.Contains(c.possibleFields, "voter_id") {
 			orParts = append(orParts, "voter_id = '"+filter+"'")
 		}
-		if slices.Contains(c.PossibleFields, "melissa.mik") {
+		if slices.Contains(c.possibleFields, "melissa.mik") {
 			orParts = append(orParts, "melissa.mik = '"+filter+"'")
 		}
 	}
@@ -553,7 +552,7 @@ func (c *OrganizationIDPersonSearchPage) computeFilter() string {
 		phoneNumber := formatPhoneNumber(filter)
 		slog.InfoContext(context.TODO(), "OrganizationIDPersonSearchPage: computeFilter: formatted phone number", "Phone number", phoneNumber)
 		if phoneNumber != "" {
-			if slices.Contains(c.PossibleFields, "phone_number") {
+			if slices.Contains(c.possibleFields, "phone_number") {
 				orParts = append(orParts, "phone_number = '"+phoneNumber+"'")
 			}
 		}
@@ -561,11 +560,11 @@ func (c *OrganizationIDPersonSearchPage) computeFilter() string {
 
 	slog.InfoContext(context.TODO(), "OrganizationIDPersonSearchPage: computeFilter: Filter", "filter", filter)
 	if strings.Count(filter, " ") > 0 {
-		if slices.Contains(c.PossibleFields, "residential_address") {
+		if slices.Contains(c.possibleFields, "residential_address") {
 			orParts = append(orParts, "residential_address ~ '"+filter+"*'")
 		}
 	}
-	if slices.Contains(c.PossibleFields, "name") {
+	if slices.Contains(c.possibleFields, "name") {
 		orParts = append(orParts, "name ~ '"+strings.Join(strings.Split(filter, " "), "*")+"'")
 		orParts = append(orParts, "name ~ '"+strings.Join(strings.Split(filter, " "), "*")+", *'")
 	}
@@ -575,14 +574,14 @@ func (c *OrganizationIDPersonSearchPage) computeFilter() string {
 func (c *OrganizationIDPersonSearchPage) search(ctx app.Context) {
 	filter := c.computeFilter()
 	if filter == "" {
-		c.Persons = []*downballotapi.Person{}
+		c.persons = []*downballotapi.Person{}
 		ctx.Update()
 		return
 	}
 
 	queryParameters := url.Values{}
 	queryParameters.Set("filter", filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 	var output downballotapi.ListPersonsResponse
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/person?"+queryParameters.Encode(), nil, &output)
 	if err != nil {
@@ -591,9 +590,9 @@ func (c *OrganizationIDPersonSearchPage) search(ctx app.Context) {
 	}
 
 	slog.InfoContext(ctx.Context, "OrganizationIDPersonSearchPage: search: Setting persons", "len(persons)", len(output.Persons))
-	c.Persons = output.Persons
+	c.persons = output.Persons
 
-	slices.SortFunc(c.Persons, func(left, right *downballotapi.Person) int {
+	slices.SortFunc(c.persons, func(left, right *downballotapi.Person) int {
 		leftAddress := street.Canon(left.Fields["residential_address"], c.splitEvenOdd)
 		rightAddress := street.Canon(right.Fields["residential_address"], c.splitEvenOdd)
 
@@ -611,7 +610,7 @@ func (c *OrganizationIDPersonSearchPage) csv(ctx app.Context) {
 
 	queryParameters := url.Values{}
 	queryParameters.Set("filter", filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 	var output restapiclient.RawBytes
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/person?"+queryParameters.Encode(), nil, &output, restapiclient.OptionHeader("Accept", "text/csv"))
 	if err != nil {

@@ -12,22 +12,14 @@ import (
 
 type DownballotLayout struct {
 	app.Compo
-	router.RouterViewComponent
+	router.LayoutComponent
 }
 
-var _ router.RouterViewInterface = (*DownballotLayout)(nil)
+var _ router.Layout = (*DownballotLayout)(nil)
 var _ app.Mounter = (*DownballotLayout)(nil)
 
 func (c *DownballotLayout) OnMount(ctx app.Context) {
 	slog.InfoContext(ctx.Context, "DownballotLayout: OnMount")
-
-	/*
-		if routerView := c.RouterViewComponent.RouterView(); routerView != nil {
-			if mounter, ok := routerView.(app.Mounter); ok {
-				mounter.OnMount(ctx)
-			}
-		}
-	*/
 }
 
 func (c *DownballotLayout) OnNav(ctx app.Context) {
@@ -46,7 +38,7 @@ func (c *DownballotLayout) OnNav(ctx app.Context) {
 func (c *DownballotLayout) Render() app.UI {
 	slog.InfoContext(context.TODO(), "DownballotLayout: Render")
 
-	mainLayout := blazar.MainLayout().
+	return blazar.MainLayout().
 		HeadlineText("Downballot").
 		SubtitleBody(
 			app.Div().
@@ -63,9 +55,5 @@ func (c *DownballotLayout) Render() app.UI {
 						To("/profile"),
 				),
 		).
-		Body(c.RouterView())
-
-	slog.InfoContext(context.TODO(), "DownballotLayout: Render", "mainLayout", mainLayout)
-
-	return mainLayout
+		Body(c.LayoutView())
 }

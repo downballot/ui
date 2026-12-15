@@ -23,10 +23,9 @@ type OrganizationIDGroupNewPage struct {
 	groups         []*downballotapi.Group
 
 	parentID string
-	parent   *downballotapi.Group
 
-	Name   string
-	Filter string
+	name   string
+	filter string
 }
 
 func (c *OrganizationIDGroupNewPage) OnNav(ctx app.Context) {
@@ -67,9 +66,9 @@ func (c *OrganizationIDGroupNewPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Name").
 					Type("text").
-					Value(c.Name).
+					Value(c.name).
 					OnChange(func(ctx app.Context, e htmlevent.Event) {
-						c.ValueTo(&c.Name)(ctx, e.Event())
+						c.ValueTo(&c.name)(ctx, e.Event())
 					}),
 				blazar.Select().
 					Label("Parent").
@@ -84,9 +83,9 @@ func (c *OrganizationIDGroupNewPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Filter").
 					Type("text").
-					Value(c.Filter).
+					Value(c.filter).
 					OnChange(func(ctx app.Context, e htmlevent.Event) {
-						c.ValueTo(&c.Filter)(ctx, e.Event())
+						c.ValueTo(&c.filter)(ctx, e.Event())
 					}),
 			).
 			Action(
@@ -98,9 +97,9 @@ func (c *OrganizationIDGroupNewPage) Render() app.UI {
 
 						ctx.Async(func() {
 							var input downballotapi.CreateGroupRequest
-							input.Name = c.Name
+							input.Name = c.name
 							input.ParentID = c.parentID
-							input.Filter = c.Filter
+							input.Filter = c.filter
 							var output downballotapi.CreateGroupResponse
 							err := api.Do(ctx, http.MethodPost, "/api/v1/organization/"+c.organizationID+"/group", input, &output)
 							if err != nil {

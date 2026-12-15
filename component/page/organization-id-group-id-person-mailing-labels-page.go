@@ -28,24 +28,23 @@ type OrganizationIDGroupIDPersonMailingLabelsPage struct {
 	loaded bool
 
 	organizationID string
-	organization   *downballotapi.Organization
 	groupID        string
 	group          *downballotapi.Group
 
-	Filter         string
-	Limit          uint
+	filter         string
+	limit          uint
 	splitEvenOdd   bool
-	PossibleFields []string
-	Error          string
-	Persons        []*downballotapi.Person
-	Filters        []*downballotapi.Filter
+	possibleFields []string
+	error          string
+	persons        []*downballotapi.Person
+	filters        []*downballotapi.Filter
 
-	FilterOpen bool
-	FormatOpen bool
+	filterOpen bool
+	formatOpen bool
 
-	Format string
+	format string
 
-	Addresses []string
+	addresses []string
 }
 
 var _ app.Navigator = (*OrganizationIDGroupIDPersonMailingLabelsPage)(nil)
@@ -67,23 +66,23 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) OnNav(ctx app.Context) {
 		return
 	}
 
-	if c.Format == "" {
-		c.Format = "5164"
+	if c.format == "" {
+		c.format = "5164"
 	}
 
 	var persistFilter string
 	ctx.GetState("persist-organization-id-group-id-person-page-filter", &persistFilter)
 	if persistFilter != "" {
-		c.Filter = persistFilter
+		c.filter = persistFilter
 	}
 
-	c.Limit = 1000
+	c.limit = 1000
 	c.splitEvenOdd = true
 
 	var persistLimit uint
 	ctx.GetState("persist-organization-id-group-id-person-page-limit", &persistLimit)
 	if persistLimit != 0 {
-		c.Limit = persistLimit
+		c.limit = persistLimit
 	}
 
 	var persistSplitEvenOdd *bool
@@ -96,19 +95,19 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) OnNav(ctx app.Context) {
 	}
 
 	if value := ctx.Page().URL().Query().Get("filter"); value != "" {
-		c.Filter = value
+		c.filter = value
 	}
 	if value := ctx.Page().URL().Query().Get("limit"); value != "" {
 		uintValue, err := strconv.ParseUint(value, 10, 64)
 		if err != nil {
 			slog.ErrorContext(ctx.Context, "Could not parse limit", "err", err)
 		} else {
-			c.Limit = uint(uintValue)
+			c.limit = uint(uintValue)
 		}
 	}
 
-	c.Limit = 1000
-	c.FilterOpen = false
+	c.limit = 1000
+	c.filterOpen = false
 
 	ctx.Async(func() {
 		var wg sync.WaitGroup
@@ -135,7 +134,7 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) OnNav(ctx app.Context) {
 
 			ctx.Dispatch(func(ctx app.Context) {
 				slog.InfoContext(ctx.Context, "Dispatch: Setting filters", "len(filters)", len(output.Filters))
-				c.Filters = output.Filters
+				c.filters = output.Filters
 			})
 		})
 		wg.Go(func() {
@@ -152,8 +151,8 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) OnNav(ctx app.Context) {
 			}
 			slices.Sort(possibleFields)
 
-			c.PossibleFields = possibleFields
-			slog.InfoContext(ctx.Context, "OrganizationIDGroupIDPersonMailingLabelsPage: OnNav: Async", "len(PossibleFields)", len(c.PossibleFields))
+			c.possibleFields = possibleFields
+			slog.InfoContext(ctx.Context, "OrganizationIDGroupIDPersonMailingLabelsPage: OnNav: Async", "len(PossibleFields)", len(c.possibleFields))
 		})
 		wg.Wait()
 
@@ -170,7 +169,7 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 	slog.InfoContext(context.TODO(), "OrganizationIDGroupIDPersonMailingLabelsPage: Render")
 
 	var allPossibleFilterStrings []string
-	for _, filter := range c.Filters {
+	for _, filter := range c.filters {
 		allPossibleFilterStrings = append(allPossibleFilterStrings, filter.Filter)
 	}
 	slices.Sort(allPossibleFilterStrings)
@@ -200,31 +199,31 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 						Body(
 							blazar.Collapse().
 								Label("Filter").
-								Bind(&c.FilterOpen).
+								Bind(&c.filterOpen).
 								SummaryText(func() string {
 									var summary string
-									if c.Filter == "" {
+									if c.filter == "" {
 										summary += "Filter: n/a"
 									} else {
 										var namedFilter string
-										for _, filter := range c.Filters {
-											if filter.Filter == c.Filter {
+										for _, filter := range c.filters {
+											if filter.Filter == c.filter {
 												namedFilter = filter.Name
 												break
 											}
 										}
 										if namedFilter == "" {
-											summary += c.Filter
+											summary += c.filter
 										} else {
 											summary += namedFilter
 										}
 									}
 
 									summary += " | Limit: "
-									if c.Limit == 0 {
+									if c.limit == 0 {
 										summary += "n/a"
 									} else {
-										summary += fmt.Sprintf("%d", c.Limit)
+										summary += fmt.Sprintf("%d", c.limit)
 									}
 
 									return summary
@@ -240,33 +239,33 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 												AllowedValue(func() []blazar.SelectOption {
 													var allowedValues []blazar.SelectOption
 													allowedValues = append(allowedValues, blazar.SelectOption{Label: "Select a filter or create your own", Value: ""})
-													for _, filter := range c.Filters {
+													for _, filter := range c.filters {
 														allowedValues = append(allowedValues, blazar.SelectOption{Label: filter.Name, Value: filter.Filter})
 													}
 													return allowedValues
 												}()...).
-												Bind(&c.Filter).
+												Bind(&c.filter).
 												OnChange(func(ctx app.Context, e htmlevent.Event) {
-													c.ValueTo(&c.Filter)(ctx, e.Event())
-													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
+													c.ValueTo(&c.filter)(ctx, e.Event())
+													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.filter).Persist()
 													ctx.Update() // Update so that the other input can be updated.
 												}),
 											blazar.Input[string]().
 												Label("Filter").
 												Type("text").
 												Placeholder("key = 'value' or ...").
-												Bind(&c.Filter).
+												Bind(&c.filter).
 												OnChange(func(ctx app.Context, e htmlevent.Event) {
-													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
+													ctx.SetState("persist-organization-id-group-id-person-page-filter", c.filter).Persist()
 													ctx.Update() // Update so that the other input can be updated.
 												}),
 											blazar.Input[uint]().
 												Label("Limit").
 												Type("number").
 												Placeholder("1000").
-												Bind(&c.Limit).
+												Bind(&c.limit).
 												OnChange(func(ctx app.Context, e htmlevent.Event) {
-													ctx.SetState("persist-organization-id-group-id-person-page-limit", c.Limit).Persist()
+													ctx.SetState("persist-organization-id-group-id-person-page-limit", c.limit).Persist()
 												}),
 											blazar.Input[bool]().
 												Label("Split Even and Odd addresses").
@@ -278,8 +277,8 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 								),
 							blazar.Collapse().
 								Label("Format").
-								Bind(&c.FormatOpen).
-								SummaryText(c.Format).
+								Bind(&c.formatOpen).
+								SummaryText(c.format).
 								Body(
 									blazar.Select().
 										Label("Format").
@@ -287,7 +286,7 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 											blazar.SelectOption{Label: "Select a format", Value: "", Disabled: true},
 											blazar.SelectOption{Label: "5164", Value: "5164"},
 										).
-										Bind(&c.Format),
+										Bind(&c.format),
 								),
 						).
 						Action(
@@ -298,44 +297,44 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) Render() app.UI {
 								Function: c.search,
 							},
 						),
-					app.If(c.Error != "", func() app.UI {
+					app.If(c.error != "", func() app.UI {
 						return blazar.StatusBar().
-							Text(c.Error).
+							Text(c.error).
 							Bad()
 					}),
 				),
 			component.MailingLabels().
-				Format(c.Format).
+				Format(c.format).
 				ReturnAddress("Downballot IO\nCanvass Shipping").
-				Addresses(c.Addresses),
+				Addresses(c.addresses),
 		)
 }
 
 func (c *OrganizationIDGroupIDPersonMailingLabelsPage) search(ctx app.Context) {
 	queryParameters := url.Values{}
-	queryParameters.Set("filter", c.Filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("filter", c.filter)
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 	var output downballotapi.ListPersonsResponse
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/group/"+c.groupID+"/person?"+queryParameters.Encode(), nil, &output)
 	if err != nil {
 		slog.ErrorContext(ctx.Context, "Could not get persons", "err", err)
-		c.Error = err.Error()
+		c.error = err.Error()
 		return
 	}
-	c.Error = ""
+	c.error = ""
 
 	slog.InfoContext(ctx.Context, "Setting persons", "len(persons)", len(output.Persons))
-	c.Persons = output.Persons
+	c.persons = output.Persons
 
-	slices.SortFunc(c.Persons, func(left, right *downballotapi.Person) int {
+	slices.SortFunc(c.persons, func(left, right *downballotapi.Person) int {
 		leftAddress := street.Canon(left.Fields["residential_address"], c.splitEvenOdd)
 		rightAddress := street.Canon(right.Fields["residential_address"], c.splitEvenOdd)
 
 		return strings.Compare(leftAddress, rightAddress)
 	})
 
-	c.Addresses = []string{}
-	for _, person := range c.Persons {
+	c.addresses = []string{}
+	for _, person := range c.persons {
 		finalAddress := person.Fields["name"]
 
 		{
@@ -361,7 +360,7 @@ func (c *OrganizationIDGroupIDPersonMailingLabelsPage) search(ctx app.Context) {
 			}
 		}
 
-		c.Addresses = append(c.Addresses, finalAddress)
+		c.addresses = append(c.addresses, finalAddress)
 	}
 
 	ctx.Update()

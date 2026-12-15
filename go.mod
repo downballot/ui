@@ -4,8 +4,8 @@ go 1.26.2
 
 require (
 	github.com/downballot/downballot v0.1.10
-	github.com/go-app-blazar/blazar v0.5.11
-	github.com/go-app-blazar/router v0.1.2
+	github.com/go-app-blazar/blazar v0.6.2
+	github.com/go-app-blazar/router v0.2.1
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
@@ -39,3 +39,4 @@ require (
 replace github.com/maxence-charriere/go-app/v11 => github.com/tekkamanendless/fork-of-maxence-charriere-go-app/v11 v11.0.0-20260808032732-1170f3332705
 
 //replace github.com/go-app-blazar/blazar => ../../go-app-blazar/blazar
+//replace github.com/go-app-blazar/router => ../../go-app-blazar/router

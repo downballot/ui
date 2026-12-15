@@ -77,20 +77,9 @@ func main() {
 		)))
 	}
 
-	router.Register(ctx, customlayout.Routes...)
+	//router.Debug(true)
 
-	// Once the routes set up, the next thing to do is to either launch the app
-	// or the server that serves the app.
-	//
-	// When executed on the client-side, the RunWhenOnBrowser() function
-	// launches the app,  starting a loop that listens for app events and
-	// executes client instructions. Since it is a blocking call, the code below
-	// it will never be executed.
-	//
-	// When executed on the server-side, RunWhenOnBrowser() does nothing, which
-	// lets room for server implementation without the need for precompiling
-	// instructions.
-	app.RunWhenOnBrowser()
+	router.Register(ctx, customlayout.Routes...)
 
 	disableServiceWorker := false
 	if value := os.Getenv("DISABLE_SERVICE_WORKER"); value != "" {
@@ -112,10 +101,13 @@ func main() {
 			"/web/main.css",
 		},
 		Env: map[string]string{
-			"GOOGLE_MAPS_API_KEY": os.Getenv("GOOGLE_MAPS_API_KEY"),
+			"GOOGLE_MAPS_API_KEY": app.Getenv("GOOGLE_MAPS_API_KEY"),
+			"LOG_LEVEL":           app.Getenv("LOG_LEVEL"),
 		},
 	})
 	blazarApp.AddPlugin(blazarapp.DefaultPlugins()...)
+
+	blazarApp.RunWhenOnBrowser()
 
 	slog.InfoContext(ctx, "Disable service worker?", "disableServiceWorker", disableServiceWorker)
 	if disableServiceWorker {

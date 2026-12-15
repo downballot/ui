@@ -23,7 +23,7 @@ type OrganizationIDUserIDEditPage struct {
 
 	user *downballotapi.User
 
-	Owner bool
+	owner bool
 }
 
 func (c *OrganizationIDUserIDEditPage) OnNav(ctx app.Context) {
@@ -58,7 +58,7 @@ func (c *OrganizationIDUserIDEditPage) Reload(ctx app.Context) {
 		ctx.Dispatch(func(ctx app.Context) {
 			c.user = output.User
 
-			c.Owner = output.User.Owner
+			c.owner = output.User.Owner
 		})
 	})
 }
@@ -81,7 +81,7 @@ func (c *OrganizationIDUserIDEditPage) Render() app.UI {
 					Value(c.user.Username),
 				blazar.Input[bool]().
 					Label("Owner").
-					Bind(&c.Owner),
+					Bind(&c.owner),
 			).
 			Action(
 				blazar.FormAction{
@@ -92,7 +92,7 @@ func (c *OrganizationIDUserIDEditPage) Render() app.UI {
 
 						ctx.Async(func() {
 							input := downballotapi.PatchOrganizationUserRequest{
-								Owner: &c.Owner,
+								Owner: &c.owner,
 							}
 							var output downballotapi.PatchOrganizationUserResponse
 							err := api.Do(ctx, http.MethodPatch, "/api/v1/organization/"+c.organizationID+"/user/"+c.userID, input, &output)

@@ -22,7 +22,6 @@ type OrganizationIDUserIDPage struct {
 	loaded bool
 
 	organizationID string
-	organization   *downballotapi.Organization
 	userID         string
 	user           *downballotapi.User
 

@@ -15,9 +15,9 @@ type ProfilePage struct {
 	app.Compo
 	component.EmbeddedPage
 
-	Loaded bool
+	loaded bool
 
-	AuthenticatedUser *downballotapi.AuthenticationStatusUser
+	authenticatedUser *downballotapi.AuthenticationStatusUser
 }
 
 func (c *ProfilePage) OnNav(ctx app.Context) {
@@ -29,21 +29,21 @@ func (c *ProfilePage) OnNav(ctx app.Context) {
 		}
 
 		ctx.Dispatch(func(ctx app.Context) {
-			c.Loaded = true
+			c.loaded = true
 
-			c.AuthenticatedUser = output.User
+			c.authenticatedUser = output.User
 		})
 	})
 }
 
 func (c *ProfilePage) Render() app.UI {
-	if !c.Loaded {
+	if !c.loaded {
 		return c.EmbeddedPage.Wrap(
 			app.Div().Text("Loading..."),
 		)
 	}
 
-	if c.AuthenticatedUser == nil {
+	if c.authenticatedUser == nil {
 		return c.EmbeddedPage.Wrap(
 			blazar.StatusBar().
 				Text("Not logged in.").
@@ -54,11 +54,11 @@ func (c *ProfilePage) Render() app.UI {
 	return c.EmbeddedPage.Wrap(
 		app.Div().Body(
 			app.Span().Text("Username: "),
-			app.Span().Text(c.AuthenticatedUser.Email),
+			app.Span().Text(c.authenticatedUser.Email),
 		),
 		app.Div().Body(
 			app.Span().Text("Name: "),
-			app.Span().Text(c.AuthenticatedUser.Name),
+			app.Span().Text(c.authenticatedUser.Name),
 		),
 		blazar.Form().
 			Spacer(false).

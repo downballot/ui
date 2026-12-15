@@ -30,17 +30,16 @@ type OrganizationIDGroupIDCalltimePage struct {
 	loaded bool
 
 	organizationID string
-	organization   *downballotapi.Organization
 	groupID        string
 	group          *downballotapi.Group
 	permissionSet  permissionset.PermissionSet
 
-	Filter  string
+	filter  string
 	persons []*downballotapi.Person
 	person  *downballotapi.Person
-	Filters []*downballotapi.Filter
+	filters []*downballotapi.Filter
 
-	PersonsTableColumns []blazar.TableColumn[*downballotapi.Person]
+	personsTableColumns []blazar.TableColumn[*downballotapi.Person]
 
 	filterOpen  bool
 	detailsOpen bool
@@ -82,7 +81,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 	var persistFilter string
 	ctx.GetState("persist-organization-id-group-id-person-page-filter", &persistFilter)
 	if persistFilter != "" {
-		c.Filter = persistFilter
+		c.filter = persistFilter
 	}
 
 	var persistFilterOpen *bool
@@ -95,7 +94,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 	}
 
 	if value := ctx.Page().URL().Query().Get("filter"); value != "" {
-		c.Filter = value
+		c.filter = value
 	}
 
 	ctx.Async(func() {
@@ -123,7 +122,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 
 			ctx.Dispatch(func(ctx app.Context) {
 				slog.InfoContext(ctx.Context, "Dispatch: Setting filters", "len(filters)", len(output.Filters))
-				c.Filters = output.Filters
+				c.filters = output.Filters
 			})
 		})
 		wg.Go(func() {
@@ -145,7 +144,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 				fieldNameMap[personField.Name] = true
 			}
 
-			c.PersonsTableColumns = []blazar.TableColumn[*downballotapi.Person]{
+			c.personsTableColumns = []blazar.TableColumn[*downballotapi.Person]{
 				{
 					Name: "Voter ID",
 					Value: func(row *downballotapi.Person) any {
@@ -167,7 +166,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 						break
 					}
 				}
-				c.PersonsTableColumns = append(c.PersonsTableColumns, blazar.TableColumn[*downballotapi.Person]{
+				c.personsTableColumns = append(c.personsTableColumns, blazar.TableColumn[*downballotapi.Person]{
 					Name:        name,
 					DisplayName: displayName,
 					Value: func(row *downballotapi.Person) any {
@@ -182,7 +181,7 @@ func (c *OrganizationIDGroupIDCalltimePage) OnNav(ctx app.Context) {
 				})
 			}
 
-			slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: OnNav: Async", "len(PersonsTableColumns)", len(c.PersonsTableColumns))
+			slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: OnNav: Async", "len(PersonsTableColumns)", len(c.personsTableColumns))
 		})
 		wg.Wait()
 
@@ -199,7 +198,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 	slog.InfoContext(context.TODO(), "OrganizationIDGroupIDCalltimePage: Render")
 
 	var allPossibleFilterStrings []string
-	for _, filter := range c.Filters {
+	for _, filter := range c.filters {
 		allPossibleFilterStrings = append(allPossibleFilterStrings, filter.Filter)
 	}
 	slices.Sort(allPossibleFilterStrings)
@@ -498,18 +497,18 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 			}).
 			SummaryText(func() string {
 				var summary string
-				if c.Filter == "" {
+				if c.filter == "" {
 					summary += "Filter: n/a"
 				} else {
 					var namedFilter string
-					for _, filter := range c.Filters {
-						if filter.Filter == c.Filter {
+					for _, filter := range c.filters {
+						if filter.Filter == c.filter {
 							namedFilter = filter.Name
 							break
 						}
 					}
 					if namedFilter == "" {
-						summary += c.Filter
+						summary += c.filter
 					} else {
 						summary += namedFilter
 					}
@@ -528,15 +527,15 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 							AllowedValue(func() []blazar.SelectOption {
 								var allowedValues []blazar.SelectOption
 								allowedValues = append(allowedValues, blazar.SelectOption{Label: "Select a filter or create your own", Value: ""})
-								for _, filter := range c.Filters {
+								for _, filter := range c.filters {
 									allowedValues = append(allowedValues, blazar.SelectOption{Label: filter.Name, Value: filter.Filter})
 								}
 								return allowedValues
 							}()...).
-							Bind(&c.Filter).
+							Bind(&c.filter).
 							OnChange(func(ctx app.Context, e htmlevent.Event) {
-								c.ValueTo(&c.Filter)(ctx, e.Event())
-								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
+								c.ValueTo(&c.filter)(ctx, e.Event())
+								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),
 						blazar.Input[string]().
@@ -544,9 +543,9 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 							Type("text").
 							Placeholder("key = 'value' or ...").
 							Clearable(true).
-							Bind(&c.Filter).
+							Bind(&c.filter).
 							OnChange(func(ctx app.Context, e htmlevent.Event) {
-								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.Filter).Persist()
+								ctx.SetState("persist-organization-id-group-id-person-page-filter", c.filter).Persist()
 								ctx.Update() // Update so that the other input can be updated.
 							}),
 					),
@@ -577,7 +576,7 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 
 func (c *OrganizationIDGroupIDCalltimePage) search(ctx app.Context) {
 	queryParameters := url.Values{}
-	queryParameters.Set("filter", c.Filter)
+	queryParameters.Set("filter", c.filter)
 	queryParameters.Set("limit", fmt.Sprintf("%d", 100))
 	var output downballotapi.ListPersonsResponse
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/group/"+c.groupID+"/person?"+queryParameters.Encode(), nil, &output)
