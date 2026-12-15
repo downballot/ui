@@ -20,8 +20,8 @@ type OrganizationIDUserNewPage struct {
 
 	organizationID string
 
-	EmailAddress string
-	Owner        bool
+	emailAddress string
+	owner        bool
 }
 
 func (c *OrganizationIDUserNewPage) OnNav(ctx app.Context) {
@@ -44,10 +44,10 @@ func (c *OrganizationIDUserNewPage) Render() app.UI {
 			Body(
 				blazar.Input[string]().
 					Label("E-mail Address").
-					Bind(&c.EmailAddress),
+					Bind(&c.emailAddress),
 				blazar.Input[bool]().
 					Label("Owner").
-					Bind(&c.Owner),
+					Bind(&c.owner),
 			).
 			Action(
 				blazar.FormAction{
@@ -59,8 +59,8 @@ func (c *OrganizationIDUserNewPage) Render() app.UI {
 
 						ctx.Async(func() {
 							var input downballotapi.AddUserToOrganizationRequest
-							input.Username = c.EmailAddress
-							input.Owner = c.Owner
+							input.Username = c.emailAddress
+							input.Owner = c.owner
 							var output downballotapi.AddUserToOrganizationResponse
 							err := api.Do(ctx, http.MethodPost, "/api/v1/organization/"+c.organizationID+"/user", input, &output)
 							if err != nil {

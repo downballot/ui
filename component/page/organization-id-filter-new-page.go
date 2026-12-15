@@ -20,9 +20,9 @@ type OrganizationIDFilterNewPage struct {
 
 	organizationID string
 
-	Name        string
-	Description string
-	Filter      string
+	name        string
+	description string
+	filter      string
 }
 
 func (c *OrganizationIDFilterNewPage) OnNav(ctx app.Context) {
@@ -42,15 +42,15 @@ func (c *OrganizationIDFilterNewPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Name").
 					Type("text").
-					Bind(&c.Name),
+					Bind(&c.name),
 				blazar.Input[string]().
 					Label("Description").
 					Type("text").
-					Bind(&c.Description),
+					Bind(&c.description),
 				blazar.Input[string]().
 					Label("Filter").
 					Type("text").
-					Bind(&c.Filter),
+					Bind(&c.filter),
 			).
 			Action(
 				blazar.FormAction{
@@ -61,9 +61,9 @@ func (c *OrganizationIDFilterNewPage) Render() app.UI {
 
 						ctx.Async(func() {
 							input := downballotapi.CreateFilterRequest{
-								Name:        c.Name,
-								Description: c.Description,
-								Filter:      c.Filter,
+								Name:        c.name,
+								Description: c.description,
+								Filter:      c.filter,
 							}
 							var output downballotapi.CreateFilterResponse
 							err := api.Do(ctx, http.MethodPost, "/api/v1/organization/"+c.organizationID+"/filter", input, &output)

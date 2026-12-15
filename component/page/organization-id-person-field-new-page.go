@@ -22,15 +22,15 @@ type OrganizationIDPersonFieldNewPage struct {
 
 	organizationID string
 
-	Name               string
-	DisplayName        string
-	Type               string
-	AllowEmpty         bool
-	AllowedRegex       string
-	AllowedValues      []string
-	ComputedExpression string
+	name               string
+	displayName        string
+	fieldType          string
+	allowEmpty         bool
+	allowedRegex       string
+	allowedValues      []string
+	computedExpression string
 
-	Error string
+	error string
 }
 
 func (c *OrganizationIDPersonFieldNewPage) OnNav(ctx app.Context) {
@@ -50,11 +50,11 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Name").
 					Type("text").
-					Bind(&c.Name),
+					Bind(&c.name),
 				blazar.Input[string]().
 					Label("Display Name").
 					Type("text").
-					Bind(&c.DisplayName),
+					Bind(&c.displayName),
 				blazar.Select().
 					Label("Type").
 					AllowedValue(
@@ -66,25 +66,25 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 						blazar.SelectOption{Label: "Set", Value: string(downballotapi.PersonFieldDefinitionTypeSet)},
 						blazar.SelectOption{Label: "String", Value: string(downballotapi.PersonFieldDefinitionTypeString)},
 					).
-					Bind(&c.Type),
+					Bind(&c.fieldType),
 				blazar.Input[bool]().
 					Label("Allow Empty").
 					Type("checkbox").
-					Bind(&c.AllowEmpty),
+					Bind(&c.allowEmpty),
 				blazar.Input[string]().
 					Label("Allowed Regex").
 					Type("text").
-					Bind(&c.AllowedRegex),
+					Bind(&c.allowedRegex),
 				blazar.Input[string]().
 					Label("Allowed Values").
 					Type("text").
-					Value(strings.Join(c.AllowedValues, ",")).
+					Value(strings.Join(c.allowedValues, ",")).
 					OnChange(func(ctx app.Context, e htmlevent.Event) {
 						var stringValue string
 						c.ValueTo(&stringValue)(ctx, e.Event())
-						c.AllowedValues = strings.Split(stringValue, ",")
-						for i := range c.AllowedValues {
-							c.AllowedValues[i] = strings.TrimSpace(c.AllowedValues[i])
+						c.allowedValues = strings.Split(stringValue, ",")
+						for i := range c.allowedValues {
+							c.allowedValues[i] = strings.TrimSpace(c.allowedValues[i])
 						}
 
 						ctx.Update()
@@ -92,7 +92,7 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Computed Expression").
 					Type("text").
-					Bind(&c.ComputedExpression),
+					Bind(&c.computedExpression),
 			).
 			Action(
 				blazar.FormAction{
@@ -103,13 +103,13 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 
 						ctx.Async(func() {
 							input := downballotapi.CreatePersonFieldRequest{
-								Name:               c.Name,
-								DisplayName:        c.DisplayName,
-								Type:               downballotapi.PersonFieldDefinitionType(c.Type),
-								AllowEmpty:         c.AllowEmpty,
-								AllowedRegex:       c.AllowedRegex,
-								AllowedValues:      c.AllowedValues,
-								ComputedExpression: c.ComputedExpression,
+								Name:               c.name,
+								DisplayName:        c.displayName,
+								Type:               downballotapi.PersonFieldDefinitionType(c.fieldType),
+								AllowEmpty:         c.allowEmpty,
+								AllowedRegex:       c.allowedRegex,
+								AllowedValues:      c.allowedValues,
+								ComputedExpression: c.computedExpression,
 							}
 							var output downballotapi.CreatePersonFieldResponse
 							err := api.Do(ctx, http.MethodPost, "/api/v1/organization/"+c.organizationID+"/person-field", input, &output)
@@ -123,9 +123,9 @@ func (c *OrganizationIDPersonFieldNewPage) Render() app.UI {
 					},
 				},
 			),
-		app.If(c.Error != "", func() app.UI {
+		app.If(c.error != "", func() app.UI {
 			return app.Div().Body(
-				app.Span().Text(c.Error),
+				app.Span().Text(c.error),
 			)
 		}),
 	)

@@ -10,10 +10,10 @@ import (
 
 type CenterLayout struct {
 	app.Compo
-	router.RouterViewComponent
+	router.LayoutComponent
 }
 
-var _ router.RouterViewInterface = (*CenterLayout)(nil)
+var _ router.Layout = (*CenterLayout)(nil)
 
 func (c *CenterLayout) Render() app.UI {
 	slog.InfoContext(context.TODO(), "CenterLayout: Render")
@@ -26,6 +26,6 @@ func (c *CenterLayout) Render() app.UI {
 		Style("height", "100vh").
 		Style("width", "100%").
 		Body(
-			c.RouterViewComponent.RouterView(),
+			c.LayoutView(),
 		)
 }

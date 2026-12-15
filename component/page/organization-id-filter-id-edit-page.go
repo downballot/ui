@@ -23,9 +23,9 @@ type OrganizationIDFilterIDEditPage struct {
 	organizationID string
 	filterID       string
 
-	Name        string
-	Description string
-	Filter      string
+	name        string
+	description string
+	filter      string
 }
 
 func (c *OrganizationIDFilterIDEditPage) OnNav(ctx app.Context) {
@@ -64,9 +64,9 @@ func (c *OrganizationIDFilterIDEditPage) Reload(ctx app.Context) {
 
 			ctx.Dispatch(func(ctx app.Context) {
 				slog.DebugContext(ctx.Context, "OrganizationIDFilterIDEditPage: Reload: Setting filter", "filter", output.Filter)
-				c.Name = output.Filter.Name
-				c.Description = output.Filter.Description
-				c.Filter = output.Filter.Filter
+				c.name = output.Filter.Name
+				c.description = output.Filter.Description
+				c.filter = output.Filter.Filter
 			})
 		})
 		wg.Wait()
@@ -81,7 +81,7 @@ func (c *OrganizationIDFilterIDEditPage) Reload(ctx app.Context) {
 }
 
 func (c *OrganizationIDFilterIDEditPage) Render() app.UI {
-	slog.InfoContext(context.TODO(), "OrganizationIDFilterIDEditPage: Render", "Name", c.Name, "Description", c.Description, "Filter", c.Filter)
+	slog.InfoContext(context.TODO(), "OrganizationIDFilterIDEditPage: Render", "Name", c.name, "Description", c.description, "Filter", c.filter)
 
 	if !c.loaded {
 		return c.EmbeddedPage.Wrap(
@@ -95,15 +95,15 @@ func (c *OrganizationIDFilterIDEditPage) Render() app.UI {
 				blazar.Input[string]().
 					Label("Name").
 					Type("text").
-					Bind(&c.Name),
+					Bind(&c.name),
 				blazar.Input[string]().
 					Label("Description").
 					Type("text").
-					Bind(&c.Description),
+					Bind(&c.description),
 				blazar.Input[string]().
 					Label("Filter").
 					Type("text").
-					Bind(&c.Filter),
+					Bind(&c.filter),
 			).
 			Action(
 				blazar.FormAction{
@@ -145,9 +145,9 @@ func (c *OrganizationIDFilterIDEditPage) Render() app.UI {
 
 						ctx.Async(func() {
 							input := downballotapi.PatchFilterRequest{
-								Name:        &c.Name,
-								Description: &c.Description,
-								Filter:      &c.Filter,
+								Name:        &c.name,
+								Description: &c.description,
+								Filter:      &c.filter,
 							}
 							var output downballotapi.PatchFilterResponse
 							err := api.Do(ctx, http.MethodPatch, "/api/v1/organization/"+c.organizationID+"/filter/"+c.filterID, input, &output)
