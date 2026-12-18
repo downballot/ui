@@ -115,8 +115,18 @@ func main() {
 	}
 	blazarApp.AutoDisableServiceWorker(true)
 
+	wrapper := http.NewServeMux()
+	wrapper.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		slog.InfoContext(r.Context(), "[in] Request", "method", r.Method, "url", r.URL.String())
+		wrappedResponseWriter := &ResponseWriter{
+			writer: w,
+		}
+		wrappedResponseWriter.Info.StatusCode = http.StatusOK
+		blazarApp.ServeHTTP(wrappedResponseWriter, r)
+		slog.InfoContext(r.Context(), "[out] Request", "method", r.Method, "url", r.URL.String(), "code", wrappedResponseWriter.Info.StatusCode)
+	})
 	// Send all API requests to the API server.
-	blazarApp.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
+	wrapper.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		reverseProxy := &httputil.ReverseProxy{
 			Rewrite: func(r *httputil.ProxyRequest) {
 				r.SetURL(&url.URL{
@@ -127,17 +137,6 @@ func main() {
 		}
 		slog.InfoContext(r.Context(), "Reverse proxy request", "method", r.Method, "url", r.URL.String())
 		reverseProxy.ServeHTTP(w, r)
-	})
-
-	wrapper := http.NewServeMux()
-	wrapper.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		slog.InfoContext(r.Context(), "[in] Request", "method", r.Method, "url", r.URL.String())
-		wrappedResponseWriter := &ResponseWriter{
-			writer: w,
-		}
-		wrappedResponseWriter.Info.StatusCode = http.StatusOK
-		blazarApp.ServeHTTP(wrappedResponseWriter, r)
-		slog.InfoContext(r.Context(), "[out] Request", "method", r.Method, "url", r.URL.String(), "code", wrappedResponseWriter.Info.StatusCode)
 	})
 
 	port := os.Getenv("PORT")
