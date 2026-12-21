@@ -27,7 +27,12 @@ body {
 	margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	margin: 0
 }
 
@@ -46,19 +51,11 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
-.downballotlayout-header-leading {
-	display: none;
-}
-
-.downballotlayout-menu {
-	display: flex;
-	flex-direction: row;
-	gap: 0.5em;
-}
-
-@media screen and (max-width: 900px) {
-	.downballotlayout-header-leading {
-		display: block;
+.downballot-layout {
+	.organization-layout {
+		.blazar-main-layout__header {
+			font-size: 1.3em;
+		}
 	}
 }
 
@@ -126,14 +123,14 @@ h1, h2, h3, h4, h5, h6 {
 
 		.person-summary-chip {
 			border: 1px solid green;
-            border-radius: 1em;
-            padding-left: 0.5em;
-            padding-right: 0.5em;
-            font-size: 0.8em;
-            gap: 0.5em;
-            display: flex;
-            flex-direction: row;
-            background-color: lightgreen;
+			border-radius: 1em;
+			padding-left: 0.5em;
+			padding-right: 0.5em;
+			font-size: 0.8em;
+			gap: 0.5em;
+			display: flex;
+			flex-direction: row;
+			background-color: lightgreen;
 			text-wrap-mode: nowrap;
 		}
 	}

@@ -38,7 +38,7 @@ type OrganizationIDGroupIDPersonPage struct {
 	permissionSet  permissionset.PermissionSet
 
 	filter         string
-	Limit          uint
+	limit          uint
 	splitEvenOdd   bool
 	possibleFields []string
 	persons        []*downballotapi.Person
@@ -81,7 +81,7 @@ func (c *OrganizationIDGroupIDPersonPage) OnNav(ctx app.Context) {
 
 	ctx.GetState("organization/"+c.organizationID+"/permission-set", &c.permissionSet)
 
-	c.Limit = 1000
+	c.limit = 1000
 	c.splitEvenOdd = true
 	c.filterOpen = false
 	c.mapOpen = true
@@ -96,7 +96,7 @@ func (c *OrganizationIDGroupIDPersonPage) OnNav(ctx app.Context) {
 	var persistLimit uint
 	ctx.GetState("persist-organization-id-group-id-person-page-limit", &persistLimit)
 	if persistLimit != 0 {
-		c.Limit = persistLimit
+		c.limit = persistLimit
 	}
 
 	var persistSplitEvenOdd *bool
@@ -151,7 +151,7 @@ func (c *OrganizationIDGroupIDPersonPage) OnNav(ctx app.Context) {
 		if err != nil {
 			slog.ErrorContext(ctx.Context, "Could not parse limit", "err", err)
 		} else {
-			c.Limit = uint(uintValue)
+			c.limit = uint(uintValue)
 		}
 	}
 
@@ -575,10 +575,10 @@ func (c *OrganizationIDGroupIDPersonPage) Render() app.UI {
 						}
 
 						summary += " | Limit: "
-						if c.Limit == 0 {
+						if c.limit == 0 {
 							summary += "n/a"
 						} else {
-							summary += fmt.Sprintf("%d", c.Limit)
+							summary += fmt.Sprintf("%d", c.limit)
 						}
 
 						return summary
@@ -619,9 +619,9 @@ func (c *OrganizationIDGroupIDPersonPage) Render() app.UI {
 									Label("Limit").
 									Type("number").
 									Placeholder("1000").
-									Bind(&c.Limit).
+									Bind(&c.limit).
 									OnChange(func(ctx app.Context, e htmlevent.Event) {
-										ctx.SetState("persist-organization-id-group-id-person-page-limit", c.Limit).Persist()
+										ctx.SetState("persist-organization-id-group-id-person-page-limit", c.limit).Persist()
 									}),
 								blazar.Input[bool]().
 									Label("Split Even and Odd addresses").
@@ -714,7 +714,7 @@ func (c *OrganizationIDGroupIDPersonPage) Render() app.UI {
 func (c *OrganizationIDGroupIDPersonPage) search(ctx app.Context) {
 	queryParameters := url.Values{}
 	queryParameters.Set("filter", c.filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 	var output downballotapi.ListPersonsResponse
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/group/"+c.groupID+"/person?"+queryParameters.Encode(), nil, &output)
 	if err != nil {
@@ -740,7 +740,7 @@ func (c *OrganizationIDGroupIDPersonPage) mailingLabels(ctx app.Context) {
 
 	queryParameters := url.Values{}
 	queryParameters.Set("filter", c.filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 
 	ctx.Navigate("/organization/" + c.organizationID + "/group/" + c.groupID + "/person-mailing-labels?" + queryParameters.Encode())
 }
@@ -757,7 +757,7 @@ func (c *OrganizationIDGroupIDPersonPage) calltime(ctx app.Context) {
 func (c *OrganizationIDGroupIDPersonPage) csv(ctx app.Context) {
 	queryParameters := url.Values{}
 	queryParameters.Set("filter", c.filter)
-	queryParameters.Set("limit", fmt.Sprintf("%d", c.Limit))
+	queryParameters.Set("limit", fmt.Sprintf("%d", c.limit))
 	var output restapiclient.RawBytes
 	err := api.Do(ctx, http.MethodGet, "/api/v1/organization/"+c.organizationID+"/group/"+c.groupID+"/person?"+queryParameters.Encode(), nil, &output, restapiclient.OptionHeader("Accept", "text/csv"))
 	if err != nil {
