@@ -113,12 +113,9 @@ func (c *OrganizationLayout) Render() app.UI {
 	}
 
 	mainLayout := blazar.MainLayout().
+		Class("organization-layout").
 		HeadlineText(c.organizationName).
-		HeadlineBody(
-			app.Div().Body(
-				bodyItems...,
-			),
-		).
+		HeadlineBody(bodyItems...).
 		DrawerBody(
 			&OrganizationMenu{
 				OrganizationID: c.organizationID,

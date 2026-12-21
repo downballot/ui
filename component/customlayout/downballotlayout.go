@@ -39,16 +39,17 @@ func (c *DownballotLayout) Render() app.UI {
 	slog.InfoContext(context.TODO(), "DownballotLayout: Render")
 
 	return blazar.MainLayout().
-		HeadlineText("Downballot").
-		SubtitleBody(
+		Class("downballot-layout").
+		Fullscreen(true).
+		HeadlineBody(
+			app.A().
+				Href("/").
+				Text("Downballot"),
+		).
+		TrailerBody(
 			app.Div().
-				Class("downballotlayout-menu").
+				Style("font-size", "0.6em").
 				Body(
-					blazar.Item().
-						Icon(component.IconOrganization).
-						Label("Organizations").
-						To("/organization"),
-					app.Span().Style("flex", "1"),
 					blazar.Item().
 						Icon(component.IconUser).
 						Label("Profile").
