@@ -82,6 +82,7 @@ func (c *OrganizationIDPage) Render() app.UI {
 							Href("/organization/"+c.organizationID+"/person/search").
 							Body(
 								blazar.Icon().
+									Style("display", "inline-block").
 									Icon(component.IconSearch),
 								app.Text(" Search"),
 							),
@@ -99,6 +100,7 @@ func (c *OrganizationIDPage) Render() app.UI {
 							Href("/organization/"+c.organizationID+"/group").
 							Body(
 								blazar.Icon().
+									Style("display", "inline-block").
 									Icon(component.IconGroup),
 								app.Text(" Groups"),
 							),
@@ -116,6 +118,7 @@ func (c *OrganizationIDPage) Render() app.UI {
 							Href("/organization/"+c.organizationID+"/filter").
 							Body(
 								blazar.Icon().
+									Style("display", "inline-block").
 									Icon(component.IconFilter),
 								app.Text(" Filters"),
 							),
@@ -133,6 +136,7 @@ func (c *OrganizationIDPage) Render() app.UI {
 							Href("/organization/"+c.organizationID+"/person-field").
 							Body(
 								blazar.Icon().
+									Style("display", "inline-block").
 									Icon(component.IconPerson),
 								app.Text(" Person Fields"),
 							),
@@ -150,6 +154,7 @@ func (c *OrganizationIDPage) Render() app.UI {
 							Href("/organization/"+c.organizationID+"/user").
 							Body(
 								blazar.Icon().
+									Style("display", "inline-block").
 									Icon(component.IconUser),
 								app.Text(" Users"),
 							),

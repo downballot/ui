@@ -18,12 +18,7 @@ type OrganizationLayout struct {
 	organizationID   string
 	organizationName string
 
-	crumbs []Crumb
-}
-
-type Crumb struct {
-	Name string
-	To   string
+	crumbs []blazar.BreadcrumbItem
 }
 
 var _ router.Layout = (*OrganizationLayout)(nil)
@@ -47,7 +42,7 @@ func (c *OrganizationLayout) OnNav(ctx app.Context) {
 	activeRoute := router.GetActiveRoute(ctx)
 	slog.InfoContext(ctx.Context, "OrganizationLayout: OnNav", "activeRoute", activeRoute)
 
-	var crumbs []Crumb
+	var crumbs []blazar.BreadcrumbItem
 
 	path := activeRoute.Path
 	pathCount := 0
@@ -60,14 +55,15 @@ func (c *OrganizationLayout) OnNav(ctx app.Context) {
 				break
 			}
 
-			crumb := Crumb{
-				Name: route.Meta["title"],
-				To:   path,
+			crumb := blazar.BreadcrumbItem{
+				Icon:  route.Meta["icon"],
+				Label: route.Meta["title"],
+				To:    path,
 			}
-			if strings.HasPrefix(crumb.Name, ":") {
-				newName := activeRoute.Variables[strings.TrimPrefix(crumb.Name, ":")]
-				if newName != "" {
-					crumb.Name = newName
+			if strings.HasPrefix(crumb.Label, ":") {
+				newLabel := activeRoute.Variables[strings.TrimPrefix(crumb.Label, ":")]
+				if newLabel != "" {
+					crumb.Label = newLabel
 				}
 			}
 			crumbs = append(crumbs, crumb)
@@ -99,16 +95,10 @@ func (c *OrganizationLayout) Render() app.UI {
 	slog.InfoContext(context.TODO(), "OrganizationLayout: Render", "OrganizationID", c.organizationID, "OrganizationName", c.organizationName)
 
 	bodyItems := []app.UI{}
-	for _, crumb := range c.crumbs {
-		if len(bodyItems) > 0 {
-			bodyItems = append(bodyItems,
-				app.Text(" / "),
-			)
-		}
+	if len(c.crumbs) > 0 {
 		bodyItems = append(bodyItems,
-			app.Span().Body(
-				app.A().Href(crumb.To).Text(crumb.Name),
-			),
+			blazar.BreadcrumbBar().
+				Breadcrumbs(c.crumbs...),
 		)
 	}
 
