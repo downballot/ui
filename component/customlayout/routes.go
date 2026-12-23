@@ -8,6 +8,7 @@ import (
 	"github.com/downballot/downballot/iam"
 	"github.com/downballot/downballot/permissionset"
 	"github.com/downballot/ui/api"
+	"github.com/downballot/ui/component"
 	"github.com/downballot/ui/component/layout"
 	"github.com/downballot/ui/component/page"
 	"github.com/go-app-blazar/router"
@@ -19,6 +20,7 @@ const (
 	MetaRequireLogin = "require-login"
 	MetaPermission   = "permission"
 	MetaTitle        = "title"
+	MetaIcon         = "icon"
 )
 
 var Routes = []router.Route{
@@ -61,6 +63,7 @@ var Routes = []router.Route{
 				},
 				Meta: map[string]string{
 					MetaTitle: "Home",
+					MetaIcon:  component.IconHome,
 				},
 			},
 			{
@@ -108,6 +111,7 @@ var Routes = []router.Route{
 						},
 						Meta: map[string]string{
 							MetaAutocrumbs: "true",
+							MetaIcon:       component.IconOrganization,
 						},
 						Layout: func() router.Layout {
 							return &OrganizationLayout{}
@@ -127,6 +131,7 @@ var Routes = []router.Route{
 								Component: nil,
 								Meta: map[string]string{
 									MetaPermission: string(iam.IAMFilterRead),
+									MetaIcon:       component.IconFilter,
 								},
 								Children: []router.Route{
 									{
@@ -188,6 +193,7 @@ var Routes = []router.Route{
 								Component: nil,
 								Meta: map[string]string{
 									MetaPermission: string(iam.IAMGroupRead),
+									MetaIcon:       component.IconGroup,
 								},
 								Children: []router.Route{
 									{
@@ -276,6 +282,7 @@ var Routes = []router.Route{
 								Component: nil,
 								Meta: map[string]string{
 									MetaPermission: string(iam.IAMPersonRead),
+									MetaIcon:       component.IconPerson,
 								},
 								Children: []router.Route{
 									{
@@ -321,6 +328,7 @@ var Routes = []router.Route{
 								Component: nil,
 								Meta: map[string]string{
 									MetaPermission: string(iam.IAMPersonFieldDefinitionRead),
+									MetaIcon:       component.IconPersonField,
 								},
 								Children: []router.Route{
 									{
@@ -381,6 +389,7 @@ var Routes = []router.Route{
 								Component: nil,
 								Meta: map[string]string{
 									MetaPermission: string(iam.IAMOrganizationUserRead),
+									MetaIcon:       component.IconUser,
 								},
 								Children: []router.Route{
 									{
@@ -477,6 +486,7 @@ var Routes = []router.Route{
 				},
 				Meta: map[string]string{
 					MetaTitle: "Profile",
+					MetaIcon:  component.IconUser,
 				},
 			},
 		},
