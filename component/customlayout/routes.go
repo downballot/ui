@@ -11,16 +11,14 @@ import (
 	"github.com/downballot/ui/component"
 	"github.com/downballot/ui/component/layout"
 	"github.com/downballot/ui/component/page"
+	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
 
 const (
-	MetaAutocrumbs   = "autocrumbs"
 	MetaRequireLogin = "require-login"
 	MetaPermission   = "permission"
-	MetaTitle        = "title"
-	MetaIcon         = "icon"
 )
 
 var Routes = []router.Route{
@@ -62,8 +60,8 @@ var Routes = []router.Route{
 					return &page.HomePage{}
 				},
 				Meta: map[string]string{
-					MetaTitle: "Home",
-					MetaIcon:  component.IconHome,
+					blazar.RouteMetaTitle: "Home",
+					blazar.RouteMetaIcon:  component.IconHome,
 				},
 			},
 			{
@@ -76,7 +74,7 @@ var Routes = []router.Route{
 							return &page.OrganizationPage{}
 						},
 						Meta: map[string]string{
-							MetaTitle: "Organizations",
+							blazar.RouteMetaTitle: "Organizations",
 						},
 					},
 					{
@@ -110,8 +108,8 @@ var Routes = []router.Route{
 							}
 						},
 						Meta: map[string]string{
-							MetaAutocrumbs: "true",
-							MetaIcon:       component.IconOrganization,
+							blazar.RouteMetaAutocrumbs: "true",
+							blazar.RouteMetaIcon:       component.IconOrganization,
 						},
 						Layout: func() router.Layout {
 							return &OrganizationLayout{}
@@ -123,15 +121,15 @@ var Routes = []router.Route{
 									return &page.OrganizationIDPage{}
 								},
 								Meta: map[string]string{
-									MetaTitle: ":organization_name",
+									blazar.RouteMetaTitle: "${organization_name}",
 								},
 							},
 							{
 								Path:      "/filter",
 								Component: nil,
 								Meta: map[string]string{
-									MetaPermission: string(iam.IAMFilterRead),
-									MetaIcon:       component.IconFilter,
+									MetaPermission:       string(iam.IAMFilterRead),
+									blazar.RouteMetaIcon: component.IconFilter,
 								},
 								Children: []router.Route{
 									{
@@ -140,7 +138,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDFilterPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Filters",
+											blazar.RouteMetaTitle: "Filters",
 										},
 									},
 									{
@@ -149,7 +147,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDFilterNewPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "New Filter",
+											blazar.RouteMetaTitle: "New Filter",
 										},
 									},
 									{
@@ -172,7 +170,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDFilterIDEditPage{} // TODO: CHANGE THIS
 												},
 												Meta: map[string]string{
-													MetaTitle: ":filter_name",
+													blazar.RouteMetaTitle: "${filter_name}",
 												},
 											},
 											{
@@ -181,7 +179,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDFilterIDEditPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Edit Filter",
+													blazar.RouteMetaTitle: "Edit Filter",
 												},
 											},
 										},
@@ -192,8 +190,8 @@ var Routes = []router.Route{
 								Path:      "/group",
 								Component: nil,
 								Meta: map[string]string{
-									MetaPermission: string(iam.IAMGroupRead),
-									MetaIcon:       component.IconGroup,
+									MetaPermission:       string(iam.IAMGroupRead),
+									blazar.RouteMetaIcon: component.IconGroup,
 								},
 								Children: []router.Route{
 									{
@@ -202,7 +200,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDGroupPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Groups",
+											blazar.RouteMetaTitle: "Groups",
 										},
 									},
 									{
@@ -211,7 +209,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDGroupNewPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "New Group",
+											blazar.RouteMetaTitle: "New Group",
 										},
 									},
 									{
@@ -234,7 +232,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDGroupIDPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: ":group_name",
+													blazar.RouteMetaTitle: "${group_name}",
 												},
 											},
 											{
@@ -243,7 +241,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDGroupIDEditPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Edit Group",
+													blazar.RouteMetaTitle: "Edit Group",
 												},
 											},
 											{
@@ -252,7 +250,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDGroupIDPersonPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Persons",
+													blazar.RouteMetaTitle: "Persons",
 												},
 											},
 											{
@@ -261,7 +259,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDGroupIDPersonMailingLabelsPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Mailing Labels",
+													blazar.RouteMetaTitle: "Mailing Labels",
 												},
 											},
 											{
@@ -270,7 +268,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDGroupIDCalltimePage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Calltime",
+													blazar.RouteMetaTitle: "Calltime",
 												},
 											},
 										},
@@ -281,8 +279,8 @@ var Routes = []router.Route{
 								Path:      "/person",
 								Component: nil,
 								Meta: map[string]string{
-									MetaPermission: string(iam.IAMPersonRead),
-									MetaIcon:       component.IconPerson,
+									MetaPermission:       string(iam.IAMPersonRead),
+									blazar.RouteMetaIcon: component.IconPerson,
 								},
 								Children: []router.Route{
 									{
@@ -291,7 +289,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDPersonSearchPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Search Persons",
+											blazar.RouteMetaTitle: "Search Persons",
 										},
 									},
 									{
@@ -316,7 +314,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDPersonIDPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: ":person_field_name",
+													blazar.RouteMetaTitle: "${person_field_name}",
 												},
 											},
 										},
@@ -327,8 +325,8 @@ var Routes = []router.Route{
 								Path:      "/person-field",
 								Component: nil,
 								Meta: map[string]string{
-									MetaPermission: string(iam.IAMPersonFieldDefinitionRead),
-									MetaIcon:       component.IconPersonField,
+									MetaPermission:       string(iam.IAMPersonFieldDefinitionRead),
+									blazar.RouteMetaIcon: component.IconPersonField,
 								},
 								Children: []router.Route{
 									{
@@ -337,7 +335,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDPersonFieldPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Person Fields",
+											blazar.RouteMetaTitle: "Person Fields",
 										},
 									},
 									{
@@ -346,7 +344,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDPersonFieldNewPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "New Person Field",
+											blazar.RouteMetaTitle: "New Person Field",
 										},
 									},
 									{
@@ -368,7 +366,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDPersonFieldIDPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: ":person_field_name",
+													blazar.RouteMetaTitle: "${person_field_name}",
 												},
 											},
 											{
@@ -377,7 +375,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDPersonFieldIDEditPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Edit Person Field",
+													blazar.RouteMetaTitle: "Edit Person Field",
 												},
 											},
 										},
@@ -388,8 +386,8 @@ var Routes = []router.Route{
 								Path:      "/user",
 								Component: nil,
 								Meta: map[string]string{
-									MetaPermission: string(iam.IAMOrganizationUserRead),
-									MetaIcon:       component.IconUser,
+									MetaPermission:       string(iam.IAMOrganizationUserRead),
+									blazar.RouteMetaIcon: component.IconUser,
 								},
 								Children: []router.Route{
 									{
@@ -398,7 +396,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDUserPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Users",
+											blazar.RouteMetaTitle: "Users",
 										},
 									},
 									{
@@ -407,7 +405,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDUserNewPage{}
 										},
 										Meta: map[string]string{
-											MetaTitle: "Add User",
+											blazar.RouteMetaTitle: "Add User",
 										},
 									},
 									{
@@ -429,7 +427,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDUserIDPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: ":user_name",
+													blazar.RouteMetaTitle: "${user_name}",
 												},
 											},
 											{
@@ -438,7 +436,7 @@ var Routes = []router.Route{
 													return &page.OrganizationIDUserIDEditPage{}
 												},
 												Meta: map[string]string{
-													MetaTitle: "Edit User",
+													blazar.RouteMetaTitle: "Edit User",
 												},
 											},
 											{
@@ -455,7 +453,7 @@ var Routes = []router.Route{
 																	return &page.OrganizationIDUserIDGroupIDEditPage{}
 																},
 																Meta: map[string]string{
-																	MetaTitle: "Edit User Group",
+																	blazar.RouteMetaTitle: "Edit User Group",
 																},
 															},
 														},
@@ -466,7 +464,7 @@ var Routes = []router.Route{
 															return &page.OrganizationIDUserIDGroupNewPage{}
 														},
 														Meta: map[string]string{
-															MetaTitle: "Add User To Group",
+															blazar.RouteMetaTitle: "Add User To Group",
 														},
 													},
 												},
@@ -485,8 +483,8 @@ var Routes = []router.Route{
 					return &page.ProfilePage{}
 				},
 				Meta: map[string]string{
-					MetaTitle: "Profile",
-					MetaIcon:  component.IconUser,
+					blazar.RouteMetaTitle: "Profile",
+					blazar.RouteMetaIcon:  component.IconUser,
 				},
 			},
 		},
