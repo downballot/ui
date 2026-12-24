@@ -3,8 +3,6 @@ package customlayout
 import (
 	"context"
 	"log/slog"
-	"slices"
-	"strings"
 
 	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/router"
@@ -39,73 +37,19 @@ func (c *OrganizationLayout) OnNav(ctx app.Context) {
 	router.GetActiveRoute(ctx).ReadVariable("organization_id", &c.organizationID)
 	router.GetActiveRoute(ctx).ReadVariable("organization_name", &c.organizationName)
 
-	activeRoute := router.GetActiveRoute(ctx)
-	slog.InfoContext(ctx.Context, "OrganizationLayout: OnNav", "activeRoute", activeRoute)
-
-	var crumbs []blazar.BreadcrumbItem
-
-	path := activeRoute.Path
-	pathCount := 0
-	for path != "/" {
-		pathCount++
-		route := router.GetRoute(ctx, path)
-		if route != nil {
-			slog.InfoContext(ctx.Context, "OrganizationLayout: OnNav", "pathCount", pathCount, "route", route)
-			if route.Meta["autocrumbs"] != "true" {
-				break
-			}
-
-			crumb := blazar.BreadcrumbItem{
-				Icon:  route.Meta["icon"],
-				Label: route.Meta["title"],
-				To:    path,
-			}
-			if strings.HasPrefix(crumb.Label, ":") {
-				newLabel := activeRoute.Variables[strings.TrimPrefix(crumb.Label, ":")]
-				if newLabel != "" {
-					crumb.Label = newLabel
-				}
-			}
-			crumbs = append(crumbs, crumb)
-		}
-
-		index := strings.LastIndex(path, "/")
-		if index == -1 {
-			break
-		}
-		path = path[:index]
-		if path == "" {
-			path = "/"
-		}
-		slog.InfoContext(ctx.Context, "OrganizationLayout: OnNav", "pathCount", pathCount, "path", path)
-
-	}
-	slices.Reverse(crumbs)
-	if len(crumbs) > 0 {
-		crumbs[len(crumbs)-1].To = ""
-	}
-
-	c.crumbs = crumbs
-	slog.InfoContext(ctx.Context, "OrganizationLayout: OnNav", "crumbs", c.crumbs)
-
-	ctx.Update()
+	c.crumbs = blazar.Autocrumbs(ctx)
 }
 
 func (c *OrganizationLayout) Render() app.UI {
 	slog.InfoContext(context.TODO(), "OrganizationLayout: Render", "OrganizationID", c.organizationID, "OrganizationName", c.organizationName)
 
-	bodyItems := []app.UI{}
-	if len(c.crumbs) > 0 {
-		bodyItems = append(bodyItems,
-			blazar.BreadcrumbBar().
-				Breadcrumbs(c.crumbs...),
-		)
-	}
-
 	mainLayout := blazar.MainLayout().
 		Class("organization-layout").
 		HeadlineText(c.organizationName).
-		HeadlineBody(bodyItems...).
+		HeadlineBody(
+			blazar.BreadcrumbBar().
+				Breadcrumbs(c.crumbs...),
+		).
 		DrawerBody(
 			&OrganizationMenu{
 				OrganizationID: c.organizationID,
