@@ -24,6 +24,9 @@ jobs:
         run: |
           make clean all
 
+      - name: Format
+        run: ( make format || /bin/true ) && git diff ; count=$( git diff | wc -l ) && test "${count}" -eq 0
+
       - name: Test
         run: |
           make test

@@ -54,6 +54,10 @@ watch-run:
 clean:
 	rm -rf bin
 
+.PHONY: format
+format:
+	go fmt ./...
+
 .PHONY: test
 test:
 	go vet ./...

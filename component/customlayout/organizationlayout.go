@@ -15,8 +15,6 @@ type OrganizationLayout struct {
 
 	organizationID   string
 	organizationName string
-
-	crumbs []blazar.BreadcrumbItem
 }
 
 var _ router.Layout = (*OrganizationLayout)(nil)
@@ -36,8 +34,6 @@ func (c *OrganizationLayout) OnNav(ctx app.Context) {
 
 	router.GetActiveRoute(ctx).ReadVariable("organization_id", &c.organizationID)
 	router.GetActiveRoute(ctx).ReadVariable("organization_name", &c.organizationName)
-
-	c.crumbs = blazar.Autocrumbs(ctx)
 }
 
 func (c *OrganizationLayout) Render() app.UI {
@@ -48,7 +44,7 @@ func (c *OrganizationLayout) Render() app.UI {
 		HeadlineText(c.organizationName).
 		HeadlineBody(
 			blazar.BreadcrumbBar().
-				Breadcrumbs(c.crumbs...),
+				Autocrumbs(true),
 		).
 		DrawerBody(
 			&OrganizationMenu{
