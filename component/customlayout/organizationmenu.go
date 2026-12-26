@@ -72,7 +72,7 @@ func (c *OrganizationMenu) OnUpdate(ctx app.Context) {
 		newItem := item
 		newItem.To = strings.ReplaceAll(newItem.To, ":organization_id", c.OrganizationID)
 
-		route := router.GetRoute(ctx, newItem.To)
+		route := router.GetRoute(newItem.To)
 		if route != nil {
 			permissionRequired := permissionset.Permission(route.Meta[MetaPermission])
 			if len(permissionRequired) > 0 {
