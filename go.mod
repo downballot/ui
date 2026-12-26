@@ -4,14 +4,14 @@ go 1.26.2
 
 require (
 	github.com/downballot/downballot v0.1.10
-	github.com/go-app-blazar/blazar v0.7.16
-	github.com/go-app-blazar/router v0.3.1
+	github.com/go-app-blazar/blazar v0.7.17
+	github.com/go-app-blazar/router v0.3.2
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
 	github.com/lmittmann/tint v1.2.1
 	github.com/mattn/go-isatty v0.0.24
-	github.com/maxence-charriere/go-app/v11 v11.1.5
+	github.com/maxence-charriere/go-app/v11 v11.2.1
 	github.com/stretchr/testify v1.12.1
 	github.com/tekkamanendless/httperror v1.0.1
 	github.com/tekkamanendless/restapiclient v0.2.7

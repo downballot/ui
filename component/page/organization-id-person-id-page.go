@@ -171,10 +171,10 @@ func (c *OrganizationIDPersonIDPage) Render() app.UI {
 					Name: "Delete",
 					Icon: component.IconDelete,
 					Function: func(ctx app.Context, row Record) {
-						result := app.Window().Call("confirm", "Are you sure you want to delete this field ("+row.Field+")?")
-						slog.InfoContext(ctx.Context, "OrganizationIDPersonIDPage: Delete button clicked", "result", result.Bool())
-						if !result.Bool() {
-							slog.InfoContext(ctx.Context, "OrganizationIDPersonIDPage: Delete button clicked: User cancelled", "result", result.Bool())
+						result := app.Confirm("Are you sure you want to delete this field (" + row.Field + ")?")
+						slog.InfoContext(ctx.Context, "OrganizationIDPersonIDPage: Delete button clicked", "result", result)
+						if !result {
+							slog.InfoContext(ctx.Context, "OrganizationIDPersonIDPage: Delete button clicked: User cancelled", "result", result)
 							return
 						}
 
