@@ -44,7 +44,7 @@ func (c *OrganizationLayout) Render() app.UI {
 		HeadlineText(c.organizationName).
 		HeadlineBody(
 			blazar.BreadcrumbBar().
-				Autocrumbs(true),
+				Auto(blazar.Autocrumbs()),
 		).
 		DrawerBody(
 			&OrganizationMenu{
