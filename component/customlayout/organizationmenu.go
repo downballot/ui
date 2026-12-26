@@ -17,47 +17,41 @@ type OrganizationMenu struct {
 
 	OrganizationID string
 
-	menuItems []OrganizationMenuItem
+	menuItems []blazar.MenuItem
 }
 
 var _ app.Updater = (*OrganizationMenu)(nil)
 
-type OrganizationMenuItem struct {
-	Icon string
-	Name string
-	To   string
-}
-
-var allMenuItems = []OrganizationMenuItem{
+var allMenuItems = []blazar.MenuItem{
 	{
-		Icon: component.IconHome,
-		Name: "Home",
-		To:   "/organization/:organization_id",
+		Icon:  component.IconHome,
+		Label: "Home",
+		To:    "/organization/:organization_id",
 	},
 	{
-		Icon: component.IconSearch,
-		Name: "Search Persons",
-		To:   "/organization/:organization_id/person/search",
+		Icon:  component.IconSearch,
+		Label: "Search Persons",
+		To:    "/organization/:organization_id/person/search",
 	},
 	{
-		Icon: component.IconGroup,
-		Name: "Groups",
-		To:   "/organization/:organization_id/group",
+		Icon:  component.IconGroup,
+		Label: "Groups",
+		To:    "/organization/:organization_id/group",
 	},
 	{
-		Icon: component.IconFilter,
-		Name: "Filters",
-		To:   "/organization/:organization_id/filter",
+		Icon:  component.IconFilter,
+		Label: "Filters",
+		To:    "/organization/:organization_id/filter",
 	},
 	{
-		Icon: component.IconPersonField,
-		Name: "Person Fields",
-		To:   "/organization/:organization_id/person-field",
+		Icon:  component.IconPersonField,
+		Label: "Person Fields",
+		To:    "/organization/:organization_id/person-field",
 	},
 	{
-		Icon: component.IconUser,
-		Name: "Users",
-		To:   "/organization/:organization_id/user",
+		Icon:  component.IconUser,
+		Label: "Users",
+		To:    "/organization/:organization_id/user",
 	},
 }
 
@@ -93,13 +87,28 @@ func (c *OrganizationMenu) Render() app.UI {
 	return app.Div().
 		Class("organizationlayout-menu").
 		Body(
-			app.Range(c.menuItems).Slice(func(i int) app.UI {
-				item := c.menuItems[i]
-
-				return blazar.Item().
-					Icon(item.Icon).
-					Label(item.Name).
-					To(item.To)
-			}),
+			blazar.Menu().
+				Menus(c.menuItems...),
+			/*
+				blazar.Menu().
+					Auto(blazar.Automenu().
+						RootPath("/organization/"+c.OrganizationID).
+						IncludeRoot(false).
+						Depth(1).
+						BeginningItems(
+							blazar.MenuItem{
+								Label: "Home",
+								Icon:  component.IconHome,
+								To:    "/organization/" + c.OrganizationID,
+							},
+							blazar.MenuItem{
+								Label: "Search Persons",
+								Icon:  component.IconSearch,
+								To:    "/organization/" + c.OrganizationID + "/person/search",
+							},
+						).
+						Flat(true),
+					),
+			*/
 		)
 }

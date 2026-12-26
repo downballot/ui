@@ -258,10 +258,10 @@ func (c *OrganizationIDGroupIDCalltimePage) Render() app.UI {
 							Icon:  component.IconDelete,
 							Color: "red",
 							Function: func(ctx app.Context) {
-								result := app.Window().Call("confirm", "Are you sure you want to mark this as a bad number?")
-								slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: Bad Number button clicked", "result", result.Bool())
-								if !result.Bool() {
-									slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: Bad number button clicked: User cancelled", "result", result.Bool())
+								result := app.Confirm("Are you sure you want to mark this as a bad number?")
+								slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: Bad Number button clicked", "result", result)
+								if !result {
+									slog.InfoContext(ctx.Context, "OrganizationIDGroupIDCalltimePage: Bad number button clicked: User cancelled", "result", result)
 									return
 								}
 

@@ -162,10 +162,10 @@ func (c *OrganizationIDUserIDPage) Render() app.UI {
 					Function: func(ctx app.Context, row *downballotapi.UserGroup) {
 						ctx.PreventUpdate()
 
-						result := app.Window().Call("confirm", "Are you sure you want to remove this user from this group?")
-						slog.InfoContext(ctx.Context, "OrganizationIDUserIDPage: Delete button clicked", "result", result.Bool())
-						if !result.Bool() {
-							slog.InfoContext(ctx.Context, "OrganizationIDUserIDPage: Delete button clicked: User cancelled", "result", result.Bool())
+						result := app.Confirm("Are you sure you want to remove this user from this group?")
+						slog.InfoContext(ctx.Context, "OrganizationIDUserIDPage: Delete button clicked", "result", result)
+						if !result {
+							slog.InfoContext(ctx.Context, "OrganizationIDUserIDPage: Delete button clicked: User cancelled", "result", result)
 							return
 						}
 

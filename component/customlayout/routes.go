@@ -289,6 +289,7 @@ var Routes = []router.Route{
 											return &page.OrganizationIDPersonSearchPage{}
 										},
 										Meta: map[string]string{
+											blazar.RouteMetaIcon:  component.IconSearch,
 											blazar.RouteMetaTitle: "Search Persons",
 										},
 									},
